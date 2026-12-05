@@ -1,0 +1,1447 @@
+/* ---------- Theme colors ---------- */
+:root {
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --surface-alt: #f7f7f7;
+  --header-bg: #ededed;
+  --border: #ededed;
+  --text: #000000;
+  --text-muted: #696969;
+  --button-bg: #000000;
+  --button-text: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --icon-invert: 0; /* 1 = flip black icons to white */
+  --header-h: 64px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1b1b1b;
+  --surface-alt: #242424;
+  --header-bg: #1b1b1b;
+  --border: #2c2c2c;
+  --text: #f2f2f2;
+  --text-muted: #a8a8a8;
+  --button-bg: #f2f2f2;
+  --button-text: #111111;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --icon-invert: 1;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0px;
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* black single-color icons (Next.js, LinkedIn, GitHub) turn white in dark mode */
+.invert-dark {
+  filter: invert(var(--icon-invert));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.header {
+  height: var(--header-h);
+  width: 100%;
+  background-color: var(--header-bg);
+
+  /* sticky header */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 8px var(--shadow);
+  transition: background-color 0.3s ease;
+}
+
+/* name on the left, nav + buttons on the right */
+.header-inner {
+  height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  margin-right: auto;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-dot {
+  color: #22c55e;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* hamburger button (phones only) */
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 11px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 13px; }
+.menu-toggle span:nth-child(2) { top: 18px; }
+.menu-toggle span:nth-child(3) { top: 23px; }
+
+/* the three lines turn into an X when the menu is open */
+.header.menu-open .menu-toggle span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.header.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+.header.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+/* nav underline: slides in for the section you're currently viewing */
+nav a {
+  position: relative;
+  padding: 4px 0;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease;
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+  opacity: 0.35;
+}
+
+nav a.active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* show the moon in light mode, the sun in dark mode */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* keep section headings from hiding under the sticky header */
+section {
+  scroll-margin-top: var(--header-h);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav, a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero {
+  /* fill the screen below the sticky header */
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+  padding: 48px 40px;
+}
+
+/* two balanced columns, capped width so it stays centered on wide screens */
+.hero-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.hero-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hero-text-container p,
+.hero-text-container h1,
+.hero-text-container h2 {
+  margin: 0;
+}
+
+/* fluid type: scales smoothly between phone and desktop */
+.hero-text-container h1 {
+  font-size: clamp(44px, 8vw, 96px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.hero-text-container h2 {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 500;
+}
+
+.hero-text-container p {
+  max-width: 52ch;
+  margin-top: 8px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 28px;
+  height: 48px;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  border-radius: 48px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* download icon uses the button text color, so it flips with the theme */
+.download-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.hero-button:hover .download-icon {
+  transform: translateY(2px);
+}
+
+.hero-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-icons a {
+  display: inline-flex;
+}
+
+.social-icons .social-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.social-icon {
+  transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.15);
+}
+
+.hero-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ajith-pic {
+  display: block;
+  width: clamp(180px, 30vw, 340px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  border: 8px solid var(--border);
+  object-fit: cover;
+  box-shadow: 0 20px 50px var(--shadow);
+}
+
+/* wrapper that lets the photo float */
+.photo-wrap {
+  position: relative;
+  border-radius: 50%;
+}
+
+/* typing caret after "I am Ajithkumar" */
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+
+/* ================================================================
+   Animations — only for visitors who haven't asked for reduced motion
+   ================================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: pieces slide in one after another on page load */
+  .hero-text-container > *,
+  .hero-image-container {
+    animation: fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .hero-text-container > h1 { animation-delay: 0.1s; }
+  .hero-text-container > h2 { animation-delay: 0.25s; }
+  .hero-text-container > p { animation-delay: 0.4s; }
+  .hero-text-container > .hero-actions { animation-delay: 0.55s; }
+
+  .hero-image-container {
+    animation-name: zoom-in;
+    animation-duration: 1s;
+    animation-delay: 0.2s;
+  }
+
+  /* "Hello!" gives a little wave once it lands */
+  .hero-text-container > h1 {
+    transform-origin: 70% 80%;
+    animation: fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both,
+               wave 1.2s ease-in-out 1s;
+  }
+
+  /* photo gently floats */
+  .photo-wrap {
+    animation: float 6s ease-in-out 1.2s infinite;
+  }
+
+  .caret {
+    animation: blink 1s step-end infinite;
+  }
+
+  /* scroll-in reveal: classes are added by script.ts */
+  .reveal {
+    opacity: 0;
+    transform: var(--reveal-from, translateY(28px));
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* each section enters a little differently */
+  .skill.reveal { --reveal-from: translateY(14px) scale(0.75); }
+  .edu-card.reveal { --reveal-from: translateX(-32px); }
+  .contact-card.reveal { --reveal-from: translateY(20px) scale(0.94); }
+  .section-subtitle.reveal { --reveal-from: translateY(12px); }
+
+  /* skill icons do a small hop when their tile is hovered */
+  .skill:hover img {
+    animation: hop 0.5s ease;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes zoom-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-6deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px) scale(1.08); }
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.section-subtitle {
+  margin: 8px 0 48px;
+  font-size: 18px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.skill-group {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+/* Frontend has the most items, give it the full row */
+.skill-group:first-child {
+  grid-column: 1 / -1;
+}
+
+.skill-group h3 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.skill-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 16px;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 8px;
+  border-radius: 14px;
+  background-color: var(--surface-alt);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.skill img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.skill span {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---------- Projects ---------- */
+.projects {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 40px 96px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -16px var(--shadow);
+  border-color: var(--text-muted);
+}
+
+/* the whole card is one link */
+.card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.card-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.project-card h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.project-arrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.project-card:hover .project-arrow {
+  transform: translate(3px, -3px);
+  color: var(--text);
+}
+
+.project-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* date on the left, tech icons on the right, pinned to the bottom */
+.project-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.project-date {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tech-icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech-icons img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* sit above the card-wide link so the icons can be hovered */
+.tech-icons li {
+  position: relative;
+  z-index: 2;
+}
+
+/* small name banner at the icon's top-right corner, shown on hover */
+.tech-icons li::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: calc(100% - 8px);
+  padding: 3px 8px;
+  border-radius: 6px 6px 6px 0;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* last icon's banner opens to the left so it never runs off the screen edge */
+.tech-icons li:last-child::after {
+  left: auto;
+  right: calc(100% - 8px);
+  border-radius: 6px 6px 0 6px;
+}
+
+.tech-icons li:hover::after {
+  opacity: 1;
+  transform: none;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-arrow {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ---------- Experience ---------- */
+.experience {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 40px 96px;
+}
+
+/* vertical timeline line on the left */
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--border);
+}
+
+.exp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 26px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.exp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -16px var(--shadow);
+  border-color: var(--text-muted);
+}
+
+/* dot on the timeline for each job */
+.exp-card::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: 30px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg);
+  border: 3px solid var(--text);
+  transition: background-color 0.35s ease;
+}
+
+.exp-card:hover::before {
+  background-color: var(--text);
+}
+
+.exp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.exp-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.exp-date {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.exp-company {
+  margin: -4px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.exp-company span {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.exp-points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.exp-card .tech-icons {
+  margin-top: 6px;
+}
+
+/* ---------- Education ---------- */
+.education {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 40px 96px;
+}
+
+.edu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edu-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -16px var(--shadow);
+  border-color: var(--text-muted);
+}
+
+/* white tile so the colored logos read well in both themes */
+.edu-logo {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.edu-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.edu-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.edu-info h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.edu-info p {
+  margin: 0;
+}
+
+.edu-school {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.edu-place {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.edu-date {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 40px 96px;
+}
+
+/* 6 cards: 3 columns on desktop, 2 on tablet, 1 on phone, no gaps left over */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* "Based in Kochi · Open to work" pill */
+.contact-status {
+  width: fit-content;
+  margin: -24px auto 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22c55e;
+}
+
+/* soft pulsing ring around the green dot */
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: #22c55e;
+  animation: status-pulse 2s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* copy-email button sits above the card's mailto link */
+.copy-btn {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-btn:hover {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+.copy-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.copy-btn.copied {
+  background-color: #22c55e;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+/* ---------- Back-to-top button ---------- */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  box-shadow: 0 10px 24px -8px var(--shadow);
+
+  /* hidden until you scroll down (class added by script.ts) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 28px 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -16px var(--shadow);
+  border-color: var(--text-muted);
+}
+
+.contact-card:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.contact-card img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.contact-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* long handles (like the email) shorten with "…" instead of overflowing */
+.contact-handle {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-arrow {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.contact-card:hover .contact-arrow {
+  transform: translate(3px, -3px);
+  color: var(--text);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 40px 32px;
+  }
+}
+
+/* ---------- Hamburger menu (tablets & phones) ---------- */
+@media (max-width: 860px) {
+  .header-inner {
+    padding: 0 16px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  /* nav turns into a dropdown panel under the header */
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 16px 16px;
+    background-color: var(--header-bg);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 16px 30px -12px var(--shadow);
+
+    /* hidden until the menu is opened */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .header.menu-open nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  nav a {
+    padding: 14px 4px;
+    font-size: 17px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav a:last-child {
+    border-bottom: none;
+  }
+
+  /* in the dropdown, the current section gets a dot instead of an underline */
+  nav a::after {
+    display: none;
+  }
+
+  nav a.active::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background-color: #22c55e;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: auto;
+    padding: 32px 16px 56px;
+  }
+
+  /* stack: photo on top, text below, everything centered */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .hero-image-container {
+    order: -1;
+  }
+
+  .hero-text-container {
+    align-items: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .ajith-pic {
+    width: clamp(160px, 50vw, 220px);
+    border-width: 6px;
+  }
+
+  .skills {
+    padding: 56px 16px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .skill-groups {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .skill-group {
+    padding: 20px 16px;
+  }
+
+  .skill-group h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 12px;
+  }
+
+  .skill img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .skill span {
+    font-size: 13px;
+  }
+
+  .projects {
+    padding: 24px 16px 64px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-card {
+    padding: 22px 20px;
+  }
+
+  .project-card h3 {
+    font-size: 20px;
+  }
+
+  .tech-icons img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .experience {
+    padding: 24px 16px 64px;
+  }
+
+  .timeline {
+    padding-left: 26px;
+  }
+
+  .timeline::before {
+    left: 5px;
+  }
+
+  .exp-card {
+    padding: 18px;
+  }
+
+  .exp-card::before {
+    left: -26px;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .exp-header h3 {
+    font-size: 17px;
+  }
+
+  .exp-date {
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+
+  .exp-points {
+    font-size: 14px;
+  }
+
+  .education {
+    padding: 24px 16px 64px;
+  }
+
+  /* logo + text on one row, date drops underneath the text */
+  .edu-card {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px 16px;
+    padding: 18px;
+  }
+
+  .edu-logo {
+    width: 52px;
+    height: 52px;
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .edu-info {
+    flex: 1 1 calc(100% - 68px);
+  }
+
+  .edu-info h3 {
+    font-size: 17px;
+  }
+
+  .edu-date {
+    margin-left: 68px;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+
+  .contact {
+    padding: 24px 16px 64px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .contact-status {
+    margin: -16px auto 28px;
+    font-size: 13px;
+  }
+
+  .contact-card {
+    padding: 16px 18px;
+  }
+
+  .contact-card img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+  /* button takes the full row, icons sit centered below it */
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-button {
+    width: 100%;
+  }
+}
+
+/* ---------- Phones in landscape (short screens) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 24px 24px 40px;
+  }
+
+  /* keep side-by-side so the photo doesn't push text off-screen */
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+    text-align: left;
+  }
+
+  .hero-image-container {
+    order: 0;
+  }
+
+  .hero-text-container {
+    align-items: flex-start;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+
+  .hero-text-container h1 {
+    font-size: 40px;
+  }
+
+  .ajith-pic {
+    width: clamp(120px, 26vw, 180px);
+    border-width: 5px;
+  }
+}
+
+/* ---------- Large screens ---------- */
+@media (min-width: 1600px) {
+  .hero-inner {
+    max-width: 1280px;
+  }
+}

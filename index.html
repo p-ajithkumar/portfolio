@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajithkumar P — Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Ajithkumar P is a full stack developer in Kochi, Kerala, building fast, responsive web and mobile apps with React, Next.js, Svelte, Node.js and React Native."
+    />
+    <meta name="author" content="Ajithkumar P" />
+    <meta name="theme-color" content="#ededed" />
+
+    <!-- browser tab + home-screen icons -->
+    <link rel="icon" href="./src/meta/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./src/meta/apple-touch-icon.png" />
+
+    <!-- link previews on LinkedIn, WhatsApp, X, etc.
+         TODO after deploying: change og:image / twitter:image to the full URL,
+         e.g. https://your-domain.com/src/meta/og-image.png, and add og:url -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ajithkumar P — Full Stack Developer" />
+    <meta property="og:description" content="Full stack developer in Kochi, Kerala. React, Next.js, Svelte, Node.js and React Native." />
+    <meta property="og:image" content="./src/meta/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@honest_trunk" />
+    <meta name="twitter:title" content="Ajithkumar P — Full Stack Developer" />
+    <meta name="twitter:description" content="Full stack developer in Kochi, Kerala. React, Next.js, Svelte, Node.js and React Native." />
+    <meta name="twitter:image" content="./src/meta/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- set the theme before the page paints, so there's no light-mode flash -->
+    <script>
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <script src="./dist/script.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="Ajithkumar P, back to top">Ajithkumar<span class="brand-dot">.</span></a>
+
+        <nav id="site-nav" aria-label="Main">
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          </button>
+
+          <!-- hamburger: only shown on phones -->
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-text-container">
+          <h1>Hello!</h1>
+          <!-- text is typed out by script.ts; full text stays here for no-JS and screen readers -->
+          <h2 class="typing" aria-label="I am Ajithkumar">
+            <span class="typed-text" aria-hidden="true">I am Ajithkumar</span><span class="caret" aria-hidden="true"></span>
+          </h2>
+          <p>I am a certified software developer with professional fullstack experience,
+           strong JavaScript ecosystem knowledge, and expertise in building modern, responsive web applications.
+          </p>
+          <div class="hero-actions">
+            <button class="hero-button" type="button">
+              <!-- icon from src/other-icons/download.svg, inlined so it takes the button's color -->
+              <svg class="download-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 21H18M12 3V17M12 17L17 12M12 17L7 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Download CV
+            </button>
+            <div class="social-icons">
+              <a href="https://www.linkedin.com/in/ajithkumar-p-6b8a1768/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <img class="social-icon invert-dark" src="./src/in.svg" alt="LinkedIn" />
+              </a>
+              <a href="https://github.com/p-ajithkumar" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <img class="social-icon invert-dark" src="./src/git.svg" alt="GitHub" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-container">
+          <div class="photo-wrap">
+            <img class="ajith-pic" src="./src/ajith.jpg" alt="Photo of Ajithkumar" width="680" height="680" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">Technologies and tools I work with</p>
+
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Frontend</h3>
+          <ul class="skill-grid">
+            <li class="skill"><img src="./src/skills/html.svg" alt="" loading="lazy" /><span>HTML</span></li>
+            <li class="skill"><img src="./src/skills/css.svg" alt="" loading="lazy" /><span>CSS</span></li>
+            <li class="skill"><img src="./src/skills/javascript.svg" alt="" loading="lazy" /><span>JavaScript</span></li>
+            <li class="skill"><img src="./src/skills/typescript.svg" alt="" loading="lazy" /><span>TypeScript</span></li>
+            <li class="skill"><img src="./src/skills/react.svg" alt="" loading="lazy" /><span>React</span></li>
+            <li class="skill"><img class="invert-dark" src="./src/skills/nextjs.svg" alt="" loading="lazy" /><span>Next.js</span></li>
+            <li class="skill"><img src="./src/skills/angular.svg" alt="" loading="lazy" /><span>Angular</span></li>
+            <li class="skill"><img src="./src/skills/svelte.svg" alt="" loading="lazy" /><span>Svelte</span></li>
+            <li class="skill"><img src="./src/skills/tailwind.svg" alt="" loading="lazy" /><span>Tailwind</span></li>
+            <li class="skill"><img src="./src/skills/bootstrap.svg" alt="" loading="lazy" /><span>Bootstrap</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Mobile</h3>
+          <ul class="skill-grid">
+            <li class="skill"><img src="./src/skills/reactnative.svg" alt="" loading="lazy" /><span>React Native</span></li>
+            <li class="skill"><img class="invert-dark" src="./src/skills/expo.svg" alt="" loading="lazy" /><span>Expo</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Backend &amp; Database</h3>
+          <ul class="skill-grid">
+            <li class="skill"><img src="./src/skills/nodejs.svg" alt="" loading="lazy" /><span>Node.js</span></li>
+            <li class="skill"><img src="./src/skills/mongodb.svg" alt="" loading="lazy" /><span>MongoDB</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Cloud &amp; DevOps</h3>
+          <ul class="skill-grid">
+            <li class="skill"><img src="./src/skills/aws.svg" alt="" loading="lazy" /><span>AWS</span></li>
+            <li class="skill"><img src="./src/skills/digitalocean.svg" alt="" loading="lazy" /><span>DigitalOcean</span></li>
+            <li class="skill"><img src="./src/skills/cloudflare.svg" alt="" loading="lazy" /><span>Cloudflare</span></li>
+            <li class="skill"><img src="./src/skills/docker.svg" alt="" loading="lazy" /><span>Docker</span></li>
+            <li class="skill"><img src="./src/skills/git.svg" alt="" loading="lazy" /><span>Git</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>AI-Assisted Development</h3>
+          <ul class="skill-grid">
+            <li class="skill"><img src="./src/skills/claude.svg" alt="" loading="lazy" /><span>Claude Code</span></li>
+            <li class="skill"><img class="invert-dark" src="./src/skills/openspec.svg" alt="" loading="lazy" /><span>OpenSpec</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-subtitle">Where I've worked as a developer</p>
+
+      <ol class="timeline">
+        <li class="exp-card">
+          <div class="exp-header">
+            <h3>Software Engineer</h3>
+            <span class="exp-date">Oct 2024 – Aug 2026</span>
+          </div>
+          <p class="exp-company">Ynotz IT Solutions <span>· Kakkanad, Kochi</span></p>
+          <ul class="exp-points">
+            <li>Built responsive web interfaces with Svelte, SvelteKit and Tailwind CSS.</li>
+            <li>Created reusable UI components and optimised pages for fast load times.</li>
+            <li>Integrated APIs with clean, modular front-end code.</li>
+          </ul>
+          <ul class="tech-icons">
+            <li data-name="Svelte"><img src="./src/skills/svelte.svg" alt="Svelte" /></li>
+            <li data-name="Tailwind CSS"><img src="./src/skills/tailwind.svg" alt="Tailwind CSS" /></li>
+            <li data-name="JavaScript"><img src="./src/skills/javascript.svg" alt="JavaScript" /></li>
+            <li data-name="React"><img src="./src/skills/react.svg" alt="React" /></li>
+            <li data-name="Node.js"><img src="./src/skills/nodejs.svg" alt="Node.js" /></li>
+          </ul>
+        </li>
+
+        <li class="exp-card">
+          <div class="exp-header">
+            <h3>MERN Stack Developer Trainee</h3>
+            <span class="exp-date">Apr 2024 – Oct 2024</span>
+          </div>
+          <p class="exp-company">Techblaze Solutions <span>· Piravom, Ernakulam</span></p>
+          <ul class="exp-points">
+            <li>Built responsive front-ends with React, Tailwind CSS and JavaScript.</li>
+            <li>Developed REST APIs with Node.js and Express, backed by MongoDB.</li>
+            <li>Worked in an agile team, using Git and GitHub for version control.</li>
+          </ul>
+          <ul class="tech-icons">
+            <li data-name="React"><img src="./src/skills/react.svg" alt="React" /></li>
+            <li data-name="Next.js"><img class="invert-dark" src="./src/skills/nextjs.svg" alt="Next.js" /></li>
+            <li data-name="Node.js"><img src="./src/skills/nodejs.svg" alt="Node.js" /></li>
+            <li data-name="MongoDB"><img src="./src/skills/mongodb.svg" alt="MongoDB" /></li>
+            <li data-name="Tailwind CSS"><img src="./src/skills/tailwind.svg" alt="Tailwind CSS" /></li>
+            <li data-name="Git"><img src="./src/skills/git.svg" alt="Git" /></li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">Some of the major projects I've worked on</p>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <a class="card-link" href="https://www.getsetpdf.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Get Set PDF website"></a>
+          <h3>
+            Get Set PDF
+            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </h3>
+          <p>Free online PDF tools to convert, split, merge and compress PDFs.</p>
+          <div class="project-footer">
+            <span class="project-date">Web App · Since Jun 2025</span>
+            <ul class="tech-icons">
+              <li data-name="Next.js"><img class="invert-dark" src="./src/skills/nextjs.svg" alt="Next.js" /></li>
+              <li data-name="Node.js"><img src="./src/skills/nodejs.svg" alt="Node.js" /></li>
+              <li data-name="MongoDB"><img src="./src/skills/mongodb.svg" alt="MongoDB" /></li>
+              <li data-name="Tailwind CSS"><img src="./src/skills/tailwind.svg" alt="Tailwind CSS" /></li>
+              <li data-name="Cloudflare"><img src="./src/skills/cloudflare.svg" alt="Cloudflare" /></li>
+              <li data-name="DigitalOcean"><img src="./src/skills/digitalocean.svg" alt="DigitalOcean" /></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="card-link" href="https://www.getsetpdf.com/" target="_blank" rel="noopener noreferrer" aria-label="Get the Get Set PDF mobile app"></a>
+          <h3>
+            Get Set PDF Mobile
+            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </h3>
+          <p>All the Get Set PDF tools in a mobile app for Android and iOS.</p>
+          <div class="project-footer">
+            <span class="project-date">Mobile App · Since Aug 2025</span>
+            <ul class="tech-icons">
+              <li data-name="React Native"><img src="./src/skills/reactnative.svg" alt="React Native" /></li>
+              <li data-name="Expo"><img class="invert-dark" src="./src/skills/expo.svg" alt="Expo" /></li>
+              <li data-name="Node.js"><img src="./src/skills/nodejs.svg" alt="Node.js" /></li>
+              <li data-name="MongoDB"><img src="./src/skills/mongodb.svg" alt="MongoDB" /></li>
+              <li data-name="DigitalOcean"><img src="./src/skills/digitalocean.svg" alt="DigitalOcean" /></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="card-link" href="https://salesgatorpro.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit SalesGator Pro website"></a>
+          <h3>
+            SalesGator Pro
+            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </h3>
+          <p>Lead management web app to track, update and manage sales leads.</p>
+          <div class="project-footer">
+            <span class="project-date">Team Project · Since Dec 2024</span>
+            <ul class="tech-icons">
+              <li data-name="Svelte"><img src="./src/skills/svelte.svg" alt="Svelte" /></li>
+              <li data-name="Tailwind CSS"><img src="./src/skills/tailwind.svg" alt="Tailwind CSS" /></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="education">
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">Where I learned what I know</p>
+
+      <ol class="edu-list">
+        <li class="edu-card">
+          <div class="edu-logo">
+            <img src="./src/education/luminar.svg" alt="Luminar Technolab logo" loading="lazy" />
+          </div>
+          <div class="edu-info">
+            <h3>MERN &amp; MEAN Stack Development</h3>
+            <p class="edu-school">Luminar Technolab</p>
+            <p class="edu-place">Kakkanad, Kochi</p>
+          </div>
+          <span class="edu-date">Oct 2022 – Feb 2023</span>
+        </li>
+
+        <li class="edu-card">
+          <div class="edu-logo">
+            <img src="./src/education/mgu.svg" alt="Mahatma Gandhi University logo" loading="lazy" />
+          </div>
+          <div class="edu-info">
+            <h3>M.Sc. Electronics</h3>
+            <p class="edu-school">Baselios Poulose II Catholicose College</p>
+            <p class="edu-place">Piravom, Ernakulam · Mahatma Gandhi University</p>
+          </div>
+          <span class="edu-date">Jul 2018 – Mar 2020</span>
+        </li>
+
+        <li class="edu-card">
+          <div class="edu-logo">
+            <img src="./src/education/mgu.svg" alt="Mahatma Gandhi University logo" loading="lazy" />
+          </div>
+          <div class="edu-info">
+            <h3>B.Sc. Electronics</h3>
+            <p class="edu-school">Baselios Poulose II Catholicose College</p>
+            <p class="edu-place">Piravom, Ernakulam · Mahatma Gandhi University</p>
+          </div>
+          <span class="edu-date">Aug 2014 – Mar 2017</span>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-subtitle">Have a project or an opportunity in mind? I'd love to hear from you.</p>
+
+      <p class="contact-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        Based in Kochi, Kerala · Open to work
+      </p>
+
+      <div class="contact-grid">
+        <!-- email: card opens the visitor's own mail app, button copies the address -->
+        <div class="contact-card">
+          <a class="card-link" href="mailto:ajith.anvil@gmail.com" aria-label="Send an email to ajith.anvil@gmail.com"></a>
+          <img src="./src/contact/gmail.svg" alt="" />
+          <span class="contact-text">
+            <span class="contact-name">Email</span>
+            <span class="contact-handle">ajith.anvil@gmail.com</span>
+          </span>
+          <button class="copy-btn" type="button" data-copy="ajith.anvil@gmail.com" aria-label="Copy email address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+
+        <a class="contact-card" href="https://www.linkedin.com/in/ajithkumar-p-6b8a1768/" target="_blank" rel="noopener noreferrer">
+          <img src="./src/contact/linkedin.svg" alt="" />
+          <span class="contact-text">
+            <span class="contact-name">LinkedIn</span>
+            <span class="contact-handle">Ajithkumar P</span>
+          </span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+
+        <a class="contact-card" href="https://github.com/p-ajithkumar" target="_blank" rel="noopener noreferrer">
+          <img class="invert-dark" src="./src/git.svg" alt="" />
+          <span class="contact-text">
+            <span class="contact-name">GitHub</span>
+            <span class="contact-handle">p-ajithkumar</span>
+          </span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+
+        <a class="contact-card" href="https://x.com/honest_trunk" target="_blank" rel="noopener noreferrer">
+          <img class="invert-dark" src="./src/contact/twitter.svg" alt="" />
+          <span class="contact-text">
+            <span class="contact-name">X (Twitter)</span>
+            <span class="contact-handle">@honest_trunk</span>
+          </span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+
+        <a class="contact-card" href="https://www.instagram.com/honest_trunk/" target="_blank" rel="noopener noreferrer">
+          <img src="./src/contact/instagram.svg" alt="" />
+          <span class="contact-text">
+            <span class="contact-name">Instagram</span>
+            <span class="contact-handle">@honest_trunk</span>
+          </span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+
+        <!-- Discord: card opens the profile, button copies the username -->
+        <div class="contact-card">
+          <a class="card-link" href="https://discord.com/users/1006301189207511193" target="_blank" rel="noopener noreferrer" aria-label="Open Discord profile of honest_trunk"></a>
+          <img src="./src/contact/discord.svg" alt="" />
+          <span class="contact-text">
+            <span class="contact-name">Discord</span>
+            <span class="contact-handle">honest_trunk</span>
+          </span>
+          <button class="copy-btn" type="button" data-copy="honest_trunk" aria-label="Copy Discord username">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year">2026</span> Ajithkumar P · Built with HTML, CSS &amp; TypeScript</p>
+    </footer>
+
+    <a class="back-to-top" href="#home" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </a>
+  </body>
+</html>
