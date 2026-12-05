@@ -280,6 +280,7 @@ nav, a {
   color: var(--button-text);
   border: none;
   border-radius: 48px;
+  text-decoration: none;
   cursor: pointer;
   font-family: inherit;
   font-size: 17px;
